@@ -1,7 +1,3 @@
-# Phase 7: Robot Simulation Animations
-# Purpose: Generate MP4 videos demonstrating the basic
-# controller and the obstacle avoidance controller.
-
 import numpy as np
 import matplotlib
 
@@ -16,9 +12,7 @@ import basic_controller as basic
 import obstacle_test as collision
 import avoidance_controller as improved
 
-# --------------------------------------------------
 # 1. Animation parameters
-# --------------------------------------------------
 
 fps = 25
 
@@ -32,9 +26,7 @@ frames = np.arange(
     0, len(basic.time), frame_step
 )
 
-# --------------------------------------------------
 # 2. Function to prepare the animation environment
-# --------------------------------------------------
 
 def setup_animation(ax, data, title):
 
@@ -49,7 +41,7 @@ def setup_animation(ax, data, title):
     ax.set_aspect("equal")
     ax.grid(True)
 
-    # Draw the stationary circular obstacle
+    # Drawing the stationary circular obstacle
     obstacle = Circle(
         collision.obstacle_center,
         collision.obstacle_radius,
@@ -60,7 +52,7 @@ def setup_animation(ax, data, title):
 
     ax.add_patch(obstacle)
 
-    # Plot the original desired trajectory
+    # Ploting the original desired trajectory
     ax.plot(
         data.desired_path[:, 0],
         data.desired_path[:, 1],
@@ -143,9 +135,7 @@ def setup_animation(ax, data, title):
         status_text
     )
 
-# --------------------------------------------------
 # 3. Function to update the robot animation
-# --------------------------------------------------
 
 def update_animation(index, data, clearance, artists):
 
@@ -202,9 +192,7 @@ def update_animation(index, data, clearance, artists):
 
     return artists
 
-# --------------------------------------------------
 # 4. Function to generate an individual video
-# --------------------------------------------------
 
 def create_video(data, clearance, title, filename):
 
@@ -244,9 +232,7 @@ def create_video(data, clearance, title, filename):
 
     print(f"Video saved: {filename}")
 
-# --------------------------------------------------
-# 5. Generate the basic controller video
-# --------------------------------------------------
+# 5. Generating the basic controller video
 
 create_video(
     basic,
@@ -255,9 +241,7 @@ create_video(
     "basic_controller.mp4"
 )
 
-# --------------------------------------------------
-# 6. Generate the improved controller video
-# --------------------------------------------------
+# 6. Generating the improved controller video
 
 create_video(
     improved,
@@ -266,9 +250,7 @@ create_video(
     "avoidance_controller.mp4"
 )
 
-# --------------------------------------------------
-# 7. Create side-by-side controller comparison
-# --------------------------------------------------
+# 7. Creating side-by-side controller comparison
 
 fig, axes = plt.subplots(
     1, 2, figsize=(14, 6)
