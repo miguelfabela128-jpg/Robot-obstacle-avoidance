@@ -1,6 +1,6 @@
 # Trajectory Tracking and Obstacle Avoidance of a Two-Link Robotic Manipulator
 
-## 1. Introduction
+## Introduction
 
 This project demonstrates trajectory tracking and obstacle
 avoidance using a two-degree-of-freedom planar robotic
@@ -16,7 +16,7 @@ destination.
 Both controllers were implemented using NumPy and basic
 linear algebra.
 
-## 2. Project Objectives
+## Project Objectives
 
 - Develop the forward kinematics and Jacobian matrix.
 - Implement a basic trajectory tracking controller.
@@ -25,7 +25,7 @@ linear algebra.
 - Compare tracking accuracy, obstacle clearance, and joint motion.
 - Visualize both controllers through graphs and animations.
 
-## 3. Robot and Simulation Parameters
+## Robot and Simulation Parameters
 
 | Parameter | Value |
 |---|---|
@@ -43,7 +43,7 @@ linear algebra.
 
 ![Robot initial position](robot_initial_position.png)
 
-## 4. Mathematical Model
+## Mathematical Model
 
 The forward kinematics equations determine the position
 of the end-effector from the joint angles.
@@ -69,7 +69,7 @@ $$
 q_{k+1}=q_k+\dot{q}_k\Delta t
 $$
 
-## 5. Basic Controller
+## Basic Controller
 
 The basic controller calculates joint velocities using
 the Jacobian pseudoinverse and proportional feedback.
@@ -85,7 +85,7 @@ the desired trajectory.
 
 ![Basic controller collision](basic_obstacle_collision.png)
 
-## 6. Obstacle Avoidance Controller
+## Obstacle Avoidance Controller
 
 The improved controller modifies the desired reference
 trajectory using a smooth cosine function.
@@ -109,7 +109,39 @@ The improved controller uses:
 $$
 \dot{q}=J^\dagger[\dot{x}_s+K_p(x_s-x)]
 $$
+## Results
 
+| Performance Parameter | Basic Controller | Improved Controller |
+|---|---:|---:|
+| Final position error (mm) | 0.0999 | 0.0999 |
+| Maximum reference tracking error (mm) | 0.0999 | 0.3719 |
+| Tracking RMSE (mm) | 0.0673 | 0.1624 |
+| Minimum robot clearance (m) | -0.1500 | 0.1319 |
+| Collision duration (s) | 1.48 | 0.00 |
+| Total path length (m) | 1.7322 | 1.9546 |
+| Collision detected | Yes | No |
+
+### Trajectory Comparison
+
+![Trajectory comparison](comparison_trajectories.png)
+
+### Minimum Obstacle Clearance
+
+![Clearance comparison](comparison_clearance.png)
+
+### Tracking Error
+
+![Tracking error](comparison_tracking_error.png)
+
+### Joint Angles
+
+![Joint angles](comparison_joint_angles.png)
+
+## Simulation Videos
+
+- [Basic Controller](basic_controller.mp4)
+- [Obstacle Avoidance Controller](avoidance_controller.mp4)
+- [Side-by-Side Comparison](controller_comparison.mp4)
 The robot temporarily deviates from the original
 trajectory, passes below the obstacle, and returns
 to the original reference.
