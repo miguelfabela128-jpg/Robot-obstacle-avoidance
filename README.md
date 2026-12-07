@@ -16,15 +16,6 @@ destination.
 Both controllers were implemented using NumPy and basic
 linear algebra.
 
-## Project Objectives
-
-- Develop the forward kinematics and Jacobian matrix.
-- Implement a basic trajectory tracking controller.
-- Demonstrate the limitations of the basic controller.
-- Develop an obstacle avoidance strategy.
-- Compare tracking accuracy, obstacle clearance, and joint motion.
-- Visualize both controllers through graphs and animations.
-
 ## Robot and Simulation Parameters
 
 | Parameter | Value |
