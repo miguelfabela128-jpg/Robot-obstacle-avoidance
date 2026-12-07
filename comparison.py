@@ -1,7 +1,3 @@
-# Phase 6: Controller Performance Comparison
-# Purpose: Compare the basic and obstacle avoidance
-# controllers under identical simulation conditions.
-
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
@@ -12,9 +8,7 @@ import basic_controller as basic
 import obstacle_test as collision
 import avoidance_controller as improved
 
-# --------------------------------------------------
 # 1. Performance calculation
-# --------------------------------------------------
 
 def path_length(path):
     """
@@ -48,10 +42,7 @@ def collision_duration(clearance, dt):
         contact[:-1] | contact[1:]
     ) * dt
 
-
-# --------------------------------------------------
 # 2. Calculate performance metrics
-# --------------------------------------------------
 
 basic_duration = collision_duration(
     collision.minimum_clearance, basic.dt
@@ -113,9 +104,7 @@ metrics = [
     ]
 ]
 
-# --------------------------------------------------
 # 3. Print and export performance results
-# --------------------------------------------------
 
 print("\nCONTROLLER PERFORMANCE COMPARISON")
 print("-" * 85)
@@ -156,9 +145,7 @@ with open(
 
     writer.writerows(metrics)
 
-# --------------------------------------------------
 # 4. Side-by-side trajectory comparison
-# --------------------------------------------------
 
 fig, axes = plt.subplots(
     1, 2, figsize=(14, 6)
@@ -248,9 +235,7 @@ fig.savefig("comparison_trajectories.png", dpi=200)
 
 plt.close(fig)
 
-# --------------------------------------------------
 # 5. Minimum obstacle clearance comparison
-# --------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(9, 5))
 
@@ -298,9 +283,7 @@ fig.savefig("comparison_clearance.png", dpi=200)
 
 plt.close(fig)
 
-# --------------------------------------------------
 # 6. Reference tracking error comparison
-# --------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(9, 5))
 
@@ -329,9 +312,7 @@ fig.savefig("comparison_tracking_error.png", dpi=200)
 
 plt.close(fig)
 
-# --------------------------------------------------
 # 7. Joint angle comparison
-# --------------------------------------------------
 
 fig, axes = plt.subplots(
     1, 2, figsize=(12, 5)
