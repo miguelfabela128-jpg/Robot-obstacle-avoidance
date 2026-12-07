@@ -142,9 +142,3 @@ $$
 - [Basic Controller](basic_controller.mp4)
 - [Obstacle Avoidance Controller](avoidance_controller.mp4)
 - [Side-by-Side Comparison](controller_comparison.mp4)
-The robot temporarily deviates from the original
-trajectory, passes below the obstacle, and returns
-to the original reference.
-
-![Obstacle avoidance](avoidance_trajectory.png)
-
