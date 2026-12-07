@@ -1,0 +1,10 @@
+Parameter,Basic Controller,Improved Controller
+Simulation time (s),10.0,10.0
+Final position error (m),9.985124506675155e-05,9.985125491243575e-05
+Maximum reference tracking error (m),9.985124506675155e-05,0.0003718787772206858
+Reference tracking RMSE (m),6.72863297891022e-05,0.00016242463569147997
+Maximum original trajectory deviation (m),9.985124506675155e-05,0.3503613722558245
+Minimum robot clearance (m),-0.1499547943428482,0.1319033031757111
+Collision duration (s),1.48,0.0
+Total path length (m),1.7321506608826982,1.9546035683158918
+Collision detected,Yes,No
