@@ -1,21 +1,13 @@
-# Phase 2: T-Link Robot Kinematics
-# Purpose: Calculate and visualize the position of a
-# two-degree-of-freedom planar robotic manipulator.
-
 import numpy as np
 import matplotlib.pyplot as plt
 
-# --------------------------------------------------
 # 1. Robot parameters
-# --------------------------------------------------
 
 # Link lengths in meters
 L1 = 1.0
 L2 = 1.0
 
-# --------------------------------------------------
 # 2. Forward kinematics
-# --------------------------------------------------
 
 def forward_kinematics(q):
     """
@@ -42,9 +34,7 @@ def forward_kinematics(q):
 
     return base, elbow, end
 
-# --------------------------------------------------
 # 3. Jacobian matrix
-# --------------------------------------------------
 
 def jacobian(q):
     """
@@ -71,9 +61,9 @@ def jacobian(q):
 
     return J
 
-# --------------------------------------------------
+
 # 4. Test and visualize the robot
-# --------------------------------------------------
+
 
 if __name__ == "__main__":
 
