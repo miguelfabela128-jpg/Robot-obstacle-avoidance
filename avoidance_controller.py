@@ -1,16 +1,10 @@
-# Phase 5: Obstacle Avoidance Controller
-# Purpose: Track a desired trajectory while avoiding
-# a stationary circular obstacle using a modified reference.
-
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
 from robot_kinematics import forward_kinematics, jacobian
 
-# --------------------------------------------------
 # 1. Simulation parameters
-# --------------------------------------------------
 
 dt = 0.01
 T = 10.0
@@ -26,9 +20,7 @@ _, _, A = forward_kinematics(q)
 
 B = np.array([-np.sqrt(3) / 2, 1.5])
 
-# --------------------------------------------------
 # 2. Obstacle and avoidance parameters
-# --------------------------------------------------
 
 obstacle_center = np.array([0.0, 1.5])
 obstacle_radius = 0.15
@@ -40,9 +32,7 @@ w = obstacle_radius + 0.45
 # Maximum downward displacement
 H = obstacle_radius + 0.20
 
-# --------------------------------------------------
 # 3. Obstacle-aware reference function
-# --------------------------------------------------
 
 def modify_reference(desired, desired_velocity):
     """
@@ -83,9 +73,7 @@ def modify_reference(desired, desired_velocity):
 
     return safe_position, safe_velocity
 
-# --------------------------------------------------
 # 4. Point-to-segment distance function
-# --------------------------------------------------
 
 def segment_distance(point, start, end):
     """
@@ -105,9 +93,7 @@ def segment_distance(point, start, end):
 
     return np.linalg.norm(point - closest)
 
-# --------------------------------------------------
 # 5. Storage arrays
-# --------------------------------------------------
 
 desired_path = []
 safe_path = []
@@ -123,9 +109,7 @@ end_clearance = []
 link1_clearance = []
 link2_clearance = []
 
-# --------------------------------------------------
 # 6. Main simulation loop
-# --------------------------------------------------
 
 for i, t in enumerate(time):
 
@@ -203,9 +187,7 @@ for i, t in enumerate(time):
     if i < len(time) - 1:
         q = q + q_dot * dt
 
-# --------------------------------------------------
 # 7. Convert results into NumPy arrays
-# --------------------------------------------------
 
 desired_path = np.array(desired_path)
 safe_path = np.array(safe_path)
@@ -233,9 +215,7 @@ collision_indices = np.where(
     minimum_clearance <= 0
 )[0]
 
-# --------------------------------------------------
 # 8. Display numerical results
-# --------------------------------------------------
 
 print("\nOBSTACLE AVOIDANCE CONTROLLER RESULTS")
 print("------------------------------------")
@@ -269,9 +249,7 @@ if len(collision_indices) == 0:
 else:
     print("Collision detected: YES")
 
-# --------------------------------------------------
 # 9. Plot robot trajectories
-# --------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(8, 8))
 
@@ -343,9 +321,7 @@ fig.savefig("avoidance_trajectory.png", dpi=200)
 
 plt.close(fig)
 
-# --------------------------------------------------
 # 10. Plot obstacle clearance
-# --------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(9, 5))
 
@@ -375,9 +351,7 @@ fig.savefig("avoidance_clearance.png", dpi=200)
 
 plt.close(fig)
 
-# --------------------------------------------------
 # 11. Plot both tracking errors
-# --------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(8, 5))
 
