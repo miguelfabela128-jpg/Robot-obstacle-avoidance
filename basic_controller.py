@@ -1,16 +1,9 @@
-# Phase 3: Basic Trajectory Tracking Controller
-# Purpose: Move a two-link robotic manipulator from
-# point A to point B using Jacobian-based control.
-# This controller does not consider obstacles.
-
 import numpy as np
 import matplotlib.pyplot as plt
 
 from robot_kinematics import forward_kinematics, jacobian
 
-# --------------------------------------------------
 # 1. Simulation parameters
-# --------------------------------------------------
 
 dt = 0.01                # Time step in seconds
 T = 10.0                 # Total simulation time
@@ -28,9 +21,7 @@ base, elbow, end = forward_kinematics(q)
 A = end.copy()
 B = np.array([-np.sqrt(3) / 2, 1.5])
 
-# --------------------------------------------------
 # 2. Storage arrays
-# --------------------------------------------------
 
 # Store desired and actual end-effector positions
 desired_path = []
@@ -43,9 +34,7 @@ joint_history = []
 # Store robot configurations for visualization
 robot_history = []
 
-# --------------------------------------------------
 # 3. Main simulation loop
-# --------------------------------------------------
 
 for i, t in enumerate(time):
 
@@ -94,9 +83,7 @@ for i, t in enumerate(time):
     if i < len(time) - 1:
         q = q + q_dot * dt
 
-# --------------------------------------------------
 # 4. Convert stored results into NumPy arrays
-# --------------------------------------------------
 
 desired_path = np.array(desired_path)
 actual_path = np.array(actual_path)
@@ -104,9 +91,7 @@ error_history = np.array(error_history)
 joint_history = np.array(joint_history)
 robot_history = np.array(robot_history)
 
-# --------------------------------------------------
 # 5. Display numerical results
-# --------------------------------------------------
 
 print("\nBASIC CONTROLLER RESULTS")
 print("------------------------")
@@ -121,9 +106,7 @@ print("Final tracking error:",
 print("Maximum tracking error:",
       np.max(error_history), "m")
 
-# --------------------------------------------------
 # 6. Plot the desired and actual trajectories
-# --------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(8, 8))
 
@@ -167,9 +150,7 @@ fig.savefig("basic_trajectory.png", dpi=200)
 
 plt.close(fig)
 
-# --------------------------------------------------
 # 7. Plot tracking error
-# --------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(8, 5))
 
@@ -184,9 +165,7 @@ fig.savefig("basic_tracking_error.png", dpi=200)
 
 plt.close(fig)
 
-# --------------------------------------------------
 # 8. Plot joint angles
-# --------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(8, 5))
 
