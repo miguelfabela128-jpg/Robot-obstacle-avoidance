@@ -37,9 +37,7 @@ linear algebra.
 | Destination point B | (-0.866, 1.5) m |
 | Obstacle center | (0, 1.5) m |
 | Obstacle radius | 0.15 m |
-| Proportional gain | 5 |
-| Simulation time | 10 s |
-| Time step | 0.01 s |
+
 
 ![Robot initial position](robot_initial_position.png)
 
