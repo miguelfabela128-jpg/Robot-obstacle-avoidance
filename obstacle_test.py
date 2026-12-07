@@ -1,21 +1,14 @@
-# Phase 4: Obstacle Introduction and Collision Detection
-# Purpose: Demonstrate the failure of the basic controller
-# when an obstacle is located along the desired trajectory.
-
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
-# Import simulation results from Phase 3.
 # This runs the existing basic controller without modifying it.
 from basic_controller import (
     time, A, B, desired_path,
     actual_path, robot_history
 )
 
-# --------------------------------------------------
 # 1. Obstacle parameters
-# --------------------------------------------------
 
 # Obstacle center in Cartesian coordinates (meters)
 obstacle_center = np.array([0.0, 1.5])
@@ -23,9 +16,7 @@ obstacle_center = np.array([0.0, 1.5])
 # Circular obstacle radius (meters)
 obstacle_radius = 0.15
 
-# --------------------------------------------------
 # 2. Point-to-line-segment distance
-# --------------------------------------------------
 
 def segment_distance(point, start, end):
     """
@@ -51,9 +42,7 @@ def segment_distance(point, start, end):
     # Return Euclidean distance
     return np.linalg.norm(point - closest)
 
-# --------------------------------------------------
 # 3. Collision detection
-# --------------------------------------------------
 
 end_clearance = []
 link1_clearance = []
@@ -95,9 +84,8 @@ minimum_clearance = np.minimum.reduce([
 # Identify time steps involving collisions
 collision_indices = np.where(minimum_clearance <= 0)[0]
 
-# --------------------------------------------------
 # 4. Display numerical results
-# --------------------------------------------------
+
 
 print("\nOBSTACLE COLLISION TEST")
 print("---------------------------")
@@ -131,9 +119,8 @@ else:
 
     print("Collision detected: NO")
 
-# --------------------------------------------------
+
 # 5. Visualize robot trajectory and obstacle
-# --------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(8, 8))
 
@@ -213,9 +200,7 @@ fig.savefig("basic_obstacle_collision.png", dpi=200)
 
 plt.close(fig)
 
-# --------------------------------------------------
 # 6. Plot obstacle clearance over time
-# --------------------------------------------------
 
 fig, ax = plt.subplots(figsize=(9, 5))
 
